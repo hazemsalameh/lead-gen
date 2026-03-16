@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; margin: 0; padding: 0; color: #1a1a1a; }
+    .container { max-width: 560px; margin: 0 auto; padding: 40px 24px; }
+    p { font-size: 15px; line-height: 1.7; margin: 0 0 16px; color: #333; }
+    .preview-img { width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; display: block; margin: 24px 0; }
+    .sig { margin-top: 32px; font-size: 14px; color: #555; }
+    .sig a { color: #2d6a9f; text-decoration: none; }
+    .unsubscribe { margin-top: 40px; font-size: 11px; color: #c4c4c4; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <p>Hi {{ business_name }},</p>
+
+  {% if has_website %}
+  <p>I was looking up {{ business_type }}s the other day and came across {{ business_name }}. Out of curiosity I pulled up your website — it looks a bit dated and I noticed it's not loading well on mobile. Figured I'd reach out since that's probably turning people away before they even call.</p>
+  <p>I do web design on the side and put together a quick mockup of what a refreshed site could look like for you:</p>
+  {% else %}
+  <p>I was looking up {{ business_type }}s the other day and came across {{ business_name }}. Went to find your website to check out the details and couldn't find one — you might be missing out on a lot of people who search before they visit.</p>
+  <p>I do web design on the side so I threw together a quick mockup of what a site could look like for you:</p>
+  {% endif %}
+
+  <img src="cid:preview_image" alt="Website mockup for {{ business_name }}" class="preview-img">
+
+  <p>Happy to build it out properly if you're interested. Just reply and I can send over details — no commitment or anything.</p>
+
+  <div class="sig">
+    — {{ sender_name }}<br>
+    <a href="mailto:{{ sender_email }}">{{ sender_email }}</a>{% if sender_phone %} · {{ sender_phone }}{% endif %}
+  </div>
+
+  <div class="unsubscribe">Don't want to hear from me? Just reply with "unsubscribe" and I won't reach out again.</div>
+
+</div>
+</body>
+</html>

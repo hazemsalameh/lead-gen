@@ -1,0 +1,23 @@
+# Secrets & credentials
+.env
+credentials.json
+token.pickle
+*.pickle
+
+# Dependencies
+node_modules/
+
+# Output / generated files
+output/
+
+# LinkedIn screenshot
+linkedin-profile.png
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Playwright cache
+.playwright-mcp/
